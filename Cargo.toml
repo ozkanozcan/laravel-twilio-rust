@@ -1,0 +1,37 @@
+[package]
+name = "laravel-twilio"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+authors = ["Özkan Özcan"]
+description = "OzSuite: Twilio SMS, MMS, WhatsApp and voice call notification channel for Laravel Rust, with a framework-independent REST client"
+repository = "https://github.com/ozkanozcan/laravel-twilio-rust"
+documentation = "https://docs.rs/laravel-twilio"
+readme = "README.md"
+keywords = ["laravel", "twilio", "sms", "whatsapp", "ozsuite"]
+categories = ["web-programming", "api-bindings"]
+include = ["src/**", "examples/**", "tests/**", "Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[features]
+default = ["laravel"]
+# The Laravel Rust integration: config section, service provider, notification channel and `twilio:test`.
+laravel = ["dep:laravel-rust"]
+
+[dependencies]
+laravel-rust = { version = "0.1", default-features = false, optional = true }
+# Same HTTP and TLS stack as laravel-rust, so applications compile one copy of each.
+reqwest = { version = "0.13", default-features = false, features = ["form", "json", "rustls-no-provider"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tracing = "0.1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
+wiremock = "0.6"
+
+[[example]]
+name = "notification"
+required-features = ["laravel"]
